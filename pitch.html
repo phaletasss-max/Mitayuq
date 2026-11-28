@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huánuco · Hackatón Global del Quipu</title>
+<style>
+:root{background:#f6eddf;color:#251914;font:clamp(14px,1.65vw,25px)/1.35 system-ui,sans-serif}
+body{margin:0}section{padding:clamp(24px,7vw,110px);min-height:80vh;box-sizing:border-box}
+section:not(.active){display:none}h1,h2{font:700 clamp(2rem,6vw,5rem)/1.04 Georgia,serif;margin:0 0 .4em;max-width:18ch}p{max-width:52ch}strong{color:#803822}
+table{border-collapse:collapse}th,td{padding:.25em 1em .25em 0;text-align:left;border-bottom:1px solid #cbb8a2}
+nav{padding:0 clamp(24px,7vw,110px) 1em;display:flex;gap:.75em;align-items:center}
+button{font:inherit;border:1px solid #a0816a;background:#fff8eb;color:inherit;border-radius:.25em;padding:.3em .65em}
+@media print{@page{size:landscape;margin:0}section:not(.active){display:block}section{height:100vh;break-after:page}section:last-of-type{break-after:auto}nav{display:none}}
+</style>
+<main>
+<section class="active">
+<p>Hackatón Global del Quipu · Nivel 2</p>
+<h1>Qué quipus se parecen al modelo de Huánuco</h1>
+<p>De 578 fichas puntuadas, ninguna alcanzó q ≤ 0,05 tras el ajuste de Benjamini–Hochberg. El ranking prioriza candidatos para revisión arqueológica. La pertenencia al tipo Huánuco sigue sin demostrarse.</p>
+<p>Referencia de 1549 y 574 quipus de Open Quipu Medium.</p>
+</section>
+<section>
+<h2>Cómo comparamos las cuerdas</h2>
+<p><strong>Posición · 45 %</strong> Cuerdas principales en orden relativo.</p>
+<p><strong>Valor · 35 %</strong> Proporciones dentro de cada ficha. Un campo vacío reduce la cobertura.</p>
+<p><strong>Color · 20 %</strong> Repeticiones y cambios a lo largo de la secuencia.</p>
+<p>La reconstrucción conserva 2000 en el bloque estatal, 1880 en el local y 148 en el grupo del tambo.</p>
+</section>
+<section>
+<h2>El color decide el quinto puesto</h2>
+<table><thead><tr><th>Puesto</th><th>Quipu</th><th>Puntaje</th></tr></thead><tbody>
+<tr><td>1</td><td>QU0175</td><td>0,73461</td></tr>
+<tr><td>2</td><td>QU0329</td><td>0,73065</td></tr>
+<tr><td>3</td><td>QU0537</td><td>0,72698</td></tr>
+<tr><td>4</td><td>QU0550</td><td>0,72288</td></tr>
+<tr><td>5</td><td>QU0192</td><td>0,71448</td></tr>
+<tr><td>6</td><td>QU0229</td><td>0,71267</td></tr>
+</tbody></table>
+<p><strong>Brecha entre el primero y el sexto: 0,02194.</strong> La posición del quinto y sexto empató. A favor del quinto, el color aportó +0,02311 y el valor −0,02130.</p>
+</section>
+<section>
+<h2>Tres candidatos se mantienen</h2>
+<p><strong>QU0175, QU0329 y QU0550</strong> aparecen en el top cinco con los cinco esquemas de pesos probados.</p>
+<p>El quinto puesto cambia de QU0192 a QU0229 con pesos 55/30/15. Hicimos 999 permutaciones por ficha.</p>
+<p>La revisión arqueológica puede empezar por los tres candidatos que se mantuvieron.</p>
+</section>
+</main>
+<nav aria-label="Diapositivas"><button id="previous">Anterior</button><button id="next">Siguiente</button><output id="counter"></output></nav>
+<script>
+const slides = [...document.querySelectorAll('section')];
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+const counter = document.querySelector('#counter');
+let index = 0;
+function move(step) {
+  index = Math.max(0, Math.min(slides.length - 1, index + step));
+  slides.forEach((slide, position) => slide.classList.toggle('active', position === index));
+  previous.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+  counter.value = `${index + 1} / ${slides.length}`;
+}
+previous.onclick = () => move(-1);
+next.onclick = () => move(1);
+document.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') move(-1);
+  if (event.key === 'ArrowRight') move(1);
+});
+move(0);
+</script>
+</html>

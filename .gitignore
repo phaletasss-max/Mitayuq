@@ -1,0 +1,15 @@
+data/
+output/
+__pycache__/
+.ipynb_checkpoints/
+# Material oficial disponible localmente
+/quipus.sqlite
+/quipus.csv
+/cords.csv
+/model_group_spacing.csv
+/*.pdf
+/CONTEXTO_CODEX.md
+/bases-y-reglas.md
+/datos.txt
+*.opdownload
+/open-khipu-repository-*.zip

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidatos para revisión arqueológica</title>
+<style>
+:root{color-scheme:light;--ink:#221b15;--paper:#f7f1e7;--accent:#873928;--line:#d5c9b9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:36px 20px 60px}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(2rem,5vw,3.6rem);margin:0 0 .5rem}h2{margin-top:0}
+section{margin-top:22px;padding:24px;background:#fffaf2;border:1px solid var(--line);border-radius:12px}p{max-width:76ch}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.55rem;border-bottom:1px solid var(--line)}.scroll{overflow:auto}
+select{font:inherit;padding:.45rem;background:white;border:1px solid #877b6b;border-radius:5px}button{font:inherit;color:var(--accent);cursor:pointer;background:transparent;border:0;padding:0;text-decoration:underline}
+.cords{display:flex;gap:.28rem;align-items:end;padding:10px 5px;border-top:3px solid #76513e;width:max-content;margin-top:8px}
+.cord{min-width:34px;text-align:center;font-size:.75rem;display:grid;justify-items:center;gap:5px}.thread{height:64px;width:8px;background:var(--cord-color);border-radius:8px;border:1px solid #695b4e}
+.group-hit{outline:2px solid #873928;border-radius:4px;padding:2px 5px;margin-right:8px}.group-summary{display:inline-block;margin-right:8px}.match{background:#e0efdb;outline:2px solid #526c45}.missing .thread{border-style:dashed;background:#eee6dc}.hist{height:135px;display:flex;gap:4px;align-items:end;border-bottom:1px solid #555;position:relative}.bar{background:#b97850;flex:1;min-height:0}.marker{width:3px;background:#261814;height:100%;position:absolute}.scale{display:flex;justify-content:space-between}
+</style>
+<main>
+<h1>Candidatos para revisión arqueológica</h1>
+<p id="conclusion"></p>
+<p id="summary"></p>
+<section><h2>Cinco candidatos</h2>
+<p id="ranking-status"></p>
+<div class="scroll"><table id="ranking"><thead><tr><th>Puesto</th><th>Quipu</th><th>Puntaje</th><th>Posición</th><th>Valor</th><th>Color</th></tr></thead><tbody></tbody></table></div>
+<p id="boundary"></p></section>
+<section><h2>Explorar cuerdas</h2>
+<label for="candidate">Quipu</label> <select id="candidate"></select>
+<p>Las cuerdas resaltadas cumplen el umbral de semejanza numérica en su posición relativa. Los colores del dibujo distinguen códigos dentro de cada ficha.</p>
+<p id="coverage"></p>
+<div class="scroll"><div class="cords" id="reference-cords" aria-label="Cuerdas de referencia"></div></div>
+<div class="scroll"><div class="cords" id="candidate-cords" aria-label="Cuerdas del quipu seleccionado"></div></div>
+<p id="groups"></p></section>
+<section><h2>Control por permutación</h2>
+<p id="validation"></p><div id="histogram" class="hist" aria-hidden="true" hidden></div><div id="scale" class="scale" hidden><span>0</span><span>Puntaje</span><span>1</span></div>
+</section>
+</main>
+<script id="report" type="application/json">__QUIPU_REPORT__</script>
+<script>
+const report = JSON.parse(document.querySelector('#report').textContent);
+const get = id => document.getElementById(id);
+const format = value => value.toLocaleString('es', {maximumFractionDigits: 4});
+const components = Object.keys(report.weights);
+const rows = [report.reference, ...report.ranking];
+const select = get('candidate');
+const palette = ['#6e8fac','#b5835a','#c494a0','#729a7a','#c7b78e','#8980a3'];
+if (Number.isInteger(report.significant)) {
+  const finding = report.significant === 0
+    ? 'ninguna alcanzó q ≤ 0,05'
+    : report.significant + ' alcanzaron q ≤ 0,05';
+  get('conclusion').textContent = 'De ' + report.tested + ' fichas puntuadas, ' + finding +
+    ' tras el ajuste de Benjamini–Hochberg. El ranking prioriza candidatos para revisión arqueológica. La pertenencia al tipo Huánuco sigue sin demostrarse.';
+}
+get('summary').textContent = report.ranking.length
+  ? `${report.candidate_count} quipus de ${report.tested} fichas puntuadas. ${report.excluded} fichas excluidas por falta de datos comparables.`
+  : 'QU1001 es la referencia. Todavía no hay candidatos puntuados.';
+get('ranking-status').textContent = report.ranking.length
+  ? 'El ranking muestra los cinco primeros y el sexto cuando está disponible.'
+  : 'Carga el corpus autorizado para calcular el ranking.';
+rows.forEach((row, index) => select.add(new Option(index ? row.quipu : 'QU1001 · Referencia', index)));
+report.ranking.slice(0, 6).forEach((row, index) => {
+  const tr = get('ranking').tBodies[0].insertRow();
+  tr.insertCell().textContent = index + 1;
+  const button = document.createElement('button');
+  button.textContent = row.quipu;
+  button.onclick = () => { select.value = index + 1; inspect(); get('candidate').focus(); };
+  tr.insertCell().append(button);
+  [row.score, ...components.map(key => row.components[key])]
+    .forEach(value => tr.insertCell().textContent = format(value));
+});
+const fifth = report.ranking[4], sixth = report.ranking[5];
+if (fifth && sixth) {
+  const contributions = components.map(key => {
+    const effect = (fifth.components[key] - sixth.components[key]) * report.weights[key];
+    return `${key} ${effect > 0 ? '+' : ''}${format(effect)}`;
+  });
+  get('boundary').textContent = fifth.score === sixth.score
+    ? 'El quinto y sexto empatan. El identificador determina el orden.'
+    : `Ventaja del quinto frente al sexto: ${format(fifth.score - sixth.score)}. Aportes ponderados de ${contributions.join(', ')}.`;
+}
+function draw(container, cords, matches) {
+  const colors = new Map();
+  container.replaceChildren();
+  for (const cord of cords) {
+    if (cord.color !== null && !colors.has(cord.color)) colors.set(cord.color, colors.size);
+    const item = document.createElement('div');
+    item.className = 'cord';
+    const missing = cord.order === null || cord.value === null || cord.color === null;
+    if (missing) item.classList.add('missing');
+    if (matches.has(cord.order)) item.classList.add('match');
+    item.title = `Orden ${cord.order ?? 'faltante'}, valor ${cord.value ?? 'faltante'}, color ${cord.color ?? 'faltante'}`;
+    const thread = document.createElement('span');
+    thread.className = 'thread';
+    if (cord.color !== null) thread.style.setProperty('--cord-color', palette[colors.get(cord.color) % palette.length]);
+    for (const element of [cord.order ?? '—', thread, cord.value ?? '—', cord.color ?? '—']) item.append(element instanceof Node ? element : String(element));
+    container.append(item);
+  }
+}
+function inspect() {
+  const row = rows[Number(select.value)];
+  const referenceMatches = new Set(row.matches.map(pair => pair[0]));
+  draw(get('reference-cords'), report.reference.cords, referenceMatches);
+  draw(get('candidate-cords'), row.cords, new Set(row.matches.map(pair => pair[1])));
+  const missing = key => row.cords.filter(cord => cord[key] === null).length;
+  get('coverage').textContent = `${row.quipu} · ficha ${row.record}. Faltantes: ${missing('order')} órdenes, ${missing('value')} valores y ${missing('color')} colores. ${row.numeric_pairs}/${row.pairs} pares con valor y ${row.color_pairs} transiciones comparables.`;
+  const groups = report.groups.map(([first, last], i) => {
+    const hits = [...referenceMatches].filter(order => order >= first && order <= last).length;
+    const group = document.createElement('span');
+    group.textContent = `G${i + 1} ${hits}/${last - first + 1}`;
+    group.className = hits / (last - first + 1) >= report.group_threshold ? 'group-hit' : 'group-summary';
+    return group;
+  });
+  get('groups').replaceChildren('Grupos de referencia · se resalta cada grupo con al menos ' + format(100 * report.group_threshold) + ' % de cuerdas semejantes (umbral por cuerda ' + format(report.match_threshold) + '). ', ...groups);
+  const histogram = get('histogram');
+  histogram.replaceChildren();
+  histogram.style.display = row.null.length ? 'flex' : 'none';
+  get('scale').style.display = row.null.length ? 'flex' : 'none';
+  get('validation').textContent = row.null.length
+    ? `Orden registrado ${format(row.score)}. ${row.null.filter(value => value >= row.score).length} de ${row.null.length} permutaciones lo igualan o superan. p = ${format(row.p)} y q = ${format(row.q)}. La línea vertical marca el orden registrado.`
+    : 'El control se calcula para fichas del corpus con permutaciones habilitadas.';
+  if (!row.null.length) return;
+  const bins = Array(20).fill(0);
+  row.null.forEach(value => bins[Math.min(19, Math.floor(value * 20))]++);
+  bins.forEach((count, index) => {
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.height = `${count * 100 / Math.max(...bins)}%`;
+    bar.title = `Desde ${format(index / 20)}: ${count} permutaciones`;
+    histogram.append(bar);
+  });
+  const marker = document.createElement('div');
+  marker.className = 'marker';
+  marker.style.left = `${row.score * 100}%`;
+  histogram.append(marker);
+}
+select.addEventListener('change', inspect);
+inspect();
+</script>
+</html>
