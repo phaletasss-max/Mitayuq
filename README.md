@@ -54,7 +54,7 @@ El sexto, QU0229, obtuvo 0,71267. La brecha entre el primero y el sexto fue **0,
 
 Ejecuta `python sensibilidad.py data/medium.sqlite` para reproducir el top cinco con los pesos posición/valor/color 45/35/20, 55/30/15, 40/45/15, 40/30/30 y 50/40/10. QU0175, QU0329 y QU0550 aparecen en los cinco escenarios. El top cinco de las alternativas comparte entre tres y cuatro candidatos con el escenario base. QU0192 cede el quinto puesto a QU0229 con 55/30/15.
 
-Abre `pitch.html` para las cuatro diapositivas y usa las flechas para avanzar. En la demo local, alterna entre QU0192 y QU0229 para explicar el efecto del color y muestra el histograma de QU0192. La presentación se puede imprimir en PDF desde el navegador.
+Abre `pitch.html` para las seis diapositivas y usa las flechas para avanzar. En la demo local, alterna entre QU0192 y QU0229 para explicar el efecto del color y muestra el histograma de QU0192. La presentación se puede imprimir en PDF desde el navegador.
 
 ## Referencia
 
