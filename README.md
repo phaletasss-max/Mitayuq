@@ -1,12 +1,26 @@
-# Quipus compatibles con Huánuco
+# Mitayuq
 
-**Nivel 2.** ¿Qué cinco quipus del corpus se parecen más al modelo etnohistórico de Huánuco y qué evidencia sustenta la selección?
+**Un explorador de quipus arqueológicos a partir del modelo de Huánuco de 1549.** Compara la posición relativa de las cuerdas, sus proporciones de valor y los cambios de color. Puedes revisar qué evidencia sostiene cada puesto del ranking.
 
-De 578 fichas puntuadas, ninguna alcanzó q ≤ 0,05 tras el ajuste de Benjamini–Hochberg. El ranking prioriza candidatos para revisión arqueológica. La pertenencia al tipo Huánuco sigue sin demostrarse.
+[**Abrir la demo interactiva**](https://phaletasss-max.github.io/Mitayuq/site/) · [Ver el video de 55 s](https://phaletasss-max.github.io/Mitayuq/video.html) · [Ver la presentación](https://phaletasss-max.github.io/Mitayuq/pitch.html)
 
-## Demo pública
+![Explorador de Mitayuq con QU0175 seleccionado. Se muestran el modelo y las cuerdas del candidato en filas paralelas. El grupo G2 aparece destacado.](images/explorador-quipu.png)
 
-[Demo de Mitayuq en GitHub Pages](https://phaletasss-max.github.io/Mitayuq/site/) tras publicar la versión que incorpora `site/`. Esa carpeta contiene un único HTML autocontenido con el modelo QU1001 y las seis fichas del ranking. El corpus completo, sus archivos originales y las salidas de trabajo quedan fuera del repositorio.
+## Qué puedes comprobar en la demo
+
+1. **Compara una ficha con Huánuco.** Elige QU0175, el primero del ranking. El explorador pone ambos quipus en paralelo, resalta las cuerdas con valores semejantes y señala los datos faltantes.
+2. **Compara el quinto con el sexto.** QU0192 supera a QU0229 por **0,00181** en el escenario base. La posición empata y la ventaja cromática de QU0192 compensa su menor semejanza numérica. Con otros pesos, QU0229 toma el quinto puesto.
+3. **Pon el puntaje en contexto.** Para QU0192, **36 de 999** permutaciones igualaron o superaron el puntaje observado. Su valor ajustado fue **q = 0,611**.
+
+![Histograma de las 999 permutaciones para QU0192. La línea vertical marca el puntaje del orden registrado.](images/control-permutaciones.png)
+
+## Qué encontró el análisis
+
+Mitayuq responde al **nivel 2 de la Hackatón Global del Quipu 2026**. Se puntuaron **578 fichas de 574 quipus** de Open Quipu Medium y se identificaron cinco candidatos para revisión arqueológica. Ninguna ficha alcanzó **q ≤ 0,05** tras el ajuste de Benjamini–Hochberg. La pertenencia al tipo Huánuco sigue sin demostrarse.
+
+## Archivos de la demo
+
+`site/` contiene un único HTML autocontenido con el modelo QU1001 y seis fichas del ranking. El corpus completo, sus archivos originales y las salidas de trabajo quedan fuera del repositorio.
 
 Para comprobar la exportación, genera primero el reporte local con los pasos siguientes y ejecuta `python verificar_site.py`. Para regenerarla desde un reporte validado, usa `python verificar_site.py --build`. GitHub Pages sirve `site/` como subruta al configurar la fuente en `main` y `/(root)`.
 
