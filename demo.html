@@ -63,8 +63,8 @@ report.ranking.slice(0, 6).forEach((row, index) => {
   button.textContent = row.quipu;
   button.onclick = () => { select.value = index + 1; inspect(); get('candidate').focus(); };
   tr.insertCell().append(button);
-  [row.score, ...components.map(key => row.components[key])]
-    .forEach(value => tr.insertCell().textContent = format(value));
+  tr.insertCell().textContent = row.score.toFixed(5).replace('.', ',');
+  components.forEach(key => tr.insertCell().textContent = format(row.components[key]));
 });
 const fifth = report.ranking[4], sixth = report.ranking[5];
 if (fifth && sixth) {

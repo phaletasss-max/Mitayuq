@@ -4,6 +4,12 @@
 
 De 578 fichas puntuadas, ninguna alcanzó q ≤ 0,05 tras el ajuste de Benjamini–Hochberg. El ranking prioriza candidatos para revisión arqueológica. La pertenencia al tipo Huánuco sigue sin demostrarse.
 
+## Demo pública
+
+[Demo de Mitayuq en GitHub Pages](https://phaletasss-max.github.io/Mitayuq/site/) tras publicar la versión que incorpora `site/`. Esa carpeta contiene un único HTML autocontenido con el modelo QU1001 y las seis fichas del ranking. El corpus completo, sus archivos originales y las salidas de trabajo quedan fuera del repositorio.
+
+Para comprobar la exportación, genera primero el reporte local con los pasos siguientes y ejecuta `python verificar_site.py`. Para regenerarla desde un reporte validado, usa `python verificar_site.py --build`. GitHub Pages sirve `site/` como subruta al configurar la fuente en `main` y `/(root)`.
+
 ## Reproducir
 
 Usa Python 3.10 o posterior y ejecuta los comandos desde la raíz del proyecto.
@@ -20,7 +26,7 @@ Para crear una base local con el modelo y Medium o Large, agrega `--combined out
 
 El programa admite SQLite o CSV de cuerdas. Small identifica fichas por `okr_id` y carece de columnas de estado. Sus celdas llenas se usan como observadas. Sin corpus se muestra el modelo. El notebook usa IPython incluido en Jupyter y lee el JSON de la corrida.
 
-El corpus, los materiales oficiales locales y `output/` están excluidos de Git. La demo y el JSON contienen las cuerdas de QU1001 y de los seis primeros candidatos. Úsalos localmente y confirma con la organización cualquier autorización necesaria antes de compartirlos. El cálculo y el hash siguen abarcando todo el ranking.
+El corpus, los materiales oficiales locales y `output/` están excluidos de Git. El HTML y el JSON de trabajo contienen las cuerdas de QU1001 y de los seis primeros candidatos. La versión para GitHub Pages se genera por separado en `site/`. El cálculo y el hash siguen abarcando todo el ranking.
 
 Ambos comandos aceptan `--weights 0.45 0.35 0.20` en orden posición, valor y color, `--match-threshold 0.8` y `--group-threshold 0.5`. Estos son sus valores por defecto. Los umbrales controlan qué se resalta y qué grupos se muestran como destacados. El orden del ranking depende de los pesos.
 
